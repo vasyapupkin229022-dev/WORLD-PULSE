@@ -1,11 +1,13 @@
 
 package com.worldpulse.app
 
-import androidx.glance.GlanceModifier
-import androidx.glance.Color
+import android.content.Context
+import androidx.compose.ui.graphics.Color
 import androidx.glance.GlanceId
+import androidx.glance.GlanceModifier
 import androidx.glance.appwidget.GlanceAppWidget
 import androidx.glance.appwidget.GlanceAppWidgetReceiver
+import androidx.glance.appwidget.provideContent
 import androidx.glance.background
 import androidx.glance.layout.Column
 import androidx.glance.layout.Row
@@ -21,14 +23,14 @@ import androidx.glance.unit.ColorProvider
 import androidx.glance.unit.dp
 import androidx.glance.unit.sp
 import java.text.SimpleDateFormat
-import java.util.Calendar
 import java.util.Date
+import java.util.Calendar
 import java.util.Locale
 
 class PulseWidget : GlanceAppWidget() {
 
     override suspend fun provideGlance(
-        context: android.content.Context,
+        context: Context,
         id: GlanceId
     ) {
         provideContent {
@@ -43,7 +45,8 @@ class PulseWidget : GlanceAppWidget() {
             ).format(Date())
 
             val calendar = Calendar.getInstance()
-            val minutes = calendar.get(Calendar.HOUR_OF_DAY) * 60 +
+            val minutes =
+                calendar.get(Calendar.HOUR_OF_DAY) * 60 +
                 calendar.get(Calendar.MINUTE)
 
             val progress = minutes * 100 / 1440
@@ -51,7 +54,7 @@ class PulseWidget : GlanceAppWidget() {
             Column(
                 modifier = GlanceModifier
                     .fillMaxSize()
-                    .background(Color(0xFF050505))
+                    .background(ColorProvider(Color(0xFF050505)))
                     .padding(14.dp)
             ) {
                 Row {
@@ -132,7 +135,7 @@ class PulseWidget : GlanceAppWidget() {
                 Spacer(GlanceModifier.height(5.dp))
 
                 Text(
-                    "GLOBAL  /  MARKET  /  SPACE  /  RADAR",
+                    "GLOBAL / MARKET / SPACE / RADAR",
                     style = TextStyle(
                         color = ColorProvider(Color(0xFFBBBBBB)),
                         fontSize = 9.sp
